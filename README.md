@@ -16,3 +16,16 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/wijateczek-ai).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## Shadows of Kyoto
+
+A browser-based, third-person 3D stealth action game. Serve this folder over HTTP (for example, `python3 -m http.server 3002`) and open it in a modern browser. Three.js is loaded as an ES module from jsDelivr, so an internet connection is needed.
+
+### Play
+
+- **WASD / arrow keys:** move · **mouse drag:** orbit the camera
+- **Shift:** sprint (easier for guards to spot) · **C:** crouch
+- **Space:** jump · **F:** strike · **E:** interact / assassinate
+- On touch screens, use the on-screen movement stick and action buttons.
+
+Recover all three imperial seals, defeat the Iron Captain, and escape through the torii gate. Use cover and crouching to avoid patrols; the Captain cannot be harmed until the seals are found.

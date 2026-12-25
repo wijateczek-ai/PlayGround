@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#090e18" />
+  <title>SHADOWS OF KYOTO — The Silent Blade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="3D ninja stealth game"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <header class="topbar hud hidden" id="topbar">
+      <div class="brand"><span class="brand-mark">影</span><div><b>SHADOWS OF KYOTO</b><small>THE SILENT BLADE</small></div></div>
+      <div class="mission"><span class="eyebrow">CURRENT CONTRACT</span><strong id="objective-title">The stolen seal</strong><div class="objective-line"><i></i><span id="objective-copy">Recover the three lost seals</span></div></div>
+      <div class="alert-box"><span class="eyebrow">THREAT LEVEL</span><div class="alert-indicator"><span id="alert-dot"></span><b id="alert-label">UNSEEN</b></div><div class="alert-meter"><i id="alert-fill"></i></div></div>
+    </header>
+
+    <section class="left-hud hud hidden" id="left-hud">
+      <div class="health-label"><span class="eyebrow">VITALITY</span><span id="health-count">100</span></div>
+      <div class="health-track"><i id="health-fill"></i></div>
+      <div class="stance"><span class="stance-icon">◈</span><span id="stance-label">GHOST WALK</span></div>
+    </section>
+
+    <aside class="objective-card hud hidden" id="objective-card">
+      <div class="seal-icon">✦</div><div><b id="seal-count">0 / 3</b><span>ANCIENT SEALS</span></div>
+      <div class="card-divider"></div>
+      <div class="target-icon">⌖</div><div><b id="captain-status">ALIVE</b><span>THE IRON CAPTAIN</span></div>
+    </aside>
+
+    <div class="interaction hud hidden" id="interaction"><kbd>E</kbd><span id="interaction-text">COLLECT SEAL</span></div>
+    <div class="center-message" id="center-message"><span></span></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="bottom-hud hud hidden" id="bottom-hud">
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>SHIFT</kbd><span>RUN</span><i></i><kbd>C</kbd><span>CROUCH</span></div>
+      <div class="controls-hint right-hints"><kbd>SPACE</kbd><span>VAULT</span><i></i><kbd>F</kbd><span>STRIKE</span></div>
+    </div>
+    <div class="mobile-controls hud hidden" id="mobile-controls">
+      <div class="stick" id="stick"><div class="stick-knob"></div></div>
+      <div class="mobile-actions"><button data-action="crouch">CROUCH</button><button class="attack-button" data-action="attack">STRIKE</button><button data-action="jump">JUMP</button></div>
+    </div>
+
+    <section class="screen title-screen" id="title-screen">
+      <div class="title-top"><span class="red-line"></span><span>FEUDAL JAPAN · 1582</span><span class="red-line"></span></div>
+      <div class="title-emblem">影</div>
+      <p class="title-kicker">ONE NIGHT. THREE SEALS. ONE TARGET.</p>
+      <h1>SHADOWS<br><em>OF KYOTO</em></h1>
+      <p class="subtitle">Become the silence between heartbeats.</p>
+      <button class="primary-button" id="start-button"><span>BEGIN THE CONTRACT</span><b>↗</b></button>
+      <div class="title-footer"><span>AN ORIGINAL SHINOBI ADVENTURE</span><span>◈ &nbsp; STEALTH · STEEL · SHADOW &nbsp; ◈</span></div>
+    </section>
+
+    <section class="screen briefing hidden" id="briefing">
+      <div class="briefing-panel"><div class="eyebrow">KYOTO · THE INNER KEEP</div><h2>The moon is<br><em>your only witness.</em></h2><p>Lord Kuroda has stolen the imperial seals and hidden them within his fortress. Slip past the sentries. Recover all three. Silence the Iron Captain. Reach the torii gate before dawn.</p><div class="briefing-rule"></div><div class="briefing-controls"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>C</kbd> CROUCH</span><span><kbd>F</kbd> STRIKE</span><span><kbd>E</kbd> INTERACT</span></div><button class="primary-button" id="deploy-button"><span>ENTER THE SHADOWS</span><b>↗</b></button></div>
+    </section>
+
+    <section class="screen end-screen hidden" id="end-screen"><div class="end-symbol" id="end-symbol">影</div><div class="eyebrow" id="end-eyebrow">CONTRACT COMPLETE</div><h2 id="end-title">The night<br><em>remembers.</em></h2><p id="end-copy">The seals are returned. Kyoto sleeps on.</p><div class="end-stats"><span>SEALS RECOVERED <b id="final-seals">0 / 3</b></span><span>GUARDS SILENCED <b id="final-kills">0</b></span><span>DETECTIONS <b id="final-detections">0</b></span></div><button class="primary-button" id="restart-button"><span>PLAY AGAIN</span><b>↻</b></button></section>
+    <div class="loading" id="loading"><span class="loading-mark">影</span><span>THE NIGHT GATHERS...</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
