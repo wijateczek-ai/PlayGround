@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/><title>Oath of the Hollow Crown</title>
+<link rel="stylesheet" href="style.css"/></head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="hud">
+  <div class="panel hero-panel">
+    <div class="portrait"><div class="helm">♜</div></div>
+    <div><div class="name">SIR ALDRIC <span id="level">LV. 1</span></div><div class="bar hp"><i id="hpfill"></i></div><div class="bar mp"><i id="manafill"></i></div></div>
+  </div>
+  <div class="quest panel"><small>— CURRENT OATH —</small><b id="questTitle">The Whispering Grove</b><span id="questText">Find Elder Rowan</span></div>
+  <div class="panel gold"><span>♛</span><b id="gold">20</b></div>
+</div>
+<div id="dialogue"><div class="speaker" id="speaker">ELDER ROWAN</div><p id="dialogueText"></p><button id="continueBtn">CONTINUE</button></div>
+<div id="toast"></div>
+<div id="gameOver"><h1>FALLEN</h1><p>The oath endures, even when the knight does not.</p><button id="restart">RISE AGAIN</button></div>
+<div id="touch"><div id="dpad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><div id="actions"><button id="potion">✚</button><button id="attack">⚔</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
